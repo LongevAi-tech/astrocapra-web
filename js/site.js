@@ -6,7 +6,7 @@
    ============================================================ */
 import { CITIES, timingScan, MAIVEN, SOCIETY } from './content.js';
 import { ico } from './icons.js';
-import { SITE, MAIL, mailto } from './config.js';
+import { SITE, MAIL, mailto, solicitud } from './config.js';
 
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -192,7 +192,7 @@ function renderStatic() {
   $('#areas').innerHTML = MAIVEN.areas.map((a) => '<div>' + ico(IC[a] || 'compass') + a + '</div>').join('');
   const DEEP = [['flower-lotus', 'Meditación'], ['waveform', 'Música · frecuencias'], ['sun-horizon', 'Espiritualidad'], ['house-line', 'Familia'], ['link-simple', 'Conexión'], ['plant', 'Desarrollo personal']];
   $('#deep').innerHTML = DEEP.map(([i, a]) => '<div>' + ico(i) + a + '</div>').join('');
-  $('#tiers').innerHTML = SOCIETY.tiers.map((t) => '<article class="tier rv' + (t.hot ? ' hot' : '') + '"><h3>' + t.n + '</h3><p class="pd">' + t.d + '</p><p class="pr">' + t.p + '<small>USD</small></p><ul>' + t.f.map((x) => '<li>' + x + '</li>').join('') + '</ul><a class="btn btn-s" href="' + esc(mailto('Plan ' + t.n + ' · CAPRA Society', 'Hola, me interesa el plan ' + t.n + ' (' + t.p + ' USD al mes) y quiero suscribirme.\n\nNombre:\nEmpresa:\n')) + '"><span class="btn-l">Suscríbete</span><span class="btn-b"><svg><use href="#arrow"/></svg></span></a></article>').join('');
+  $('#tiers').innerHTML = SOCIETY.tiers.map((t) => '<article class="tier rv' + (t.hot ? ' hot' : '') + '"><h3>' + t.n + '</h3><p class="pd">' + t.d + '</p><p class="pr">' + t.p + '<small>USD</small></p><ul>' + t.f.map((x) => '<li>' + x + '</li>').join('') + '</ul><a class="btn btn-s" href="' + esc(mailto(...solicitud(t.n, t.p))) + '"><span class="btn-l">Suscríbete</span><span class="btn-b"><svg><use href="#arrow"/></svg></span></a></article>').join('');
 }
 function renderChat() {
   const D = DAYS.firmar, b = D && D.top.slice().sort((a, c) => a.day - c.day)[0];

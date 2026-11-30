@@ -15,7 +15,7 @@ export const BRAND = {
     heroAlt: 'Inteligencia empresarial con el cielo como dato.',
     sub: 'Tus metas, tus empresas y el cielo real, convertidos en decisiones: cuándo vender, invertir, contratar y lanzar.',
     noAstro: 'No necesitas saber astrología.',
-    disclaimer: 'Orientación de timing para reflexión y planeación. No es asesoría financiera, legal, fiscal, médica ni psicológica y no garantiza resultados. La IA traduce; tú decides.',
+    disclaimer: 'Orientación de timing para reflexión y planeación. No es asesoría financiera, legal, fiscal, médica ni psicológica y no garantiza resultados. Interpretación hecha con IA a partir del cielo real y las reglas de la astrología tradicional. La IA traduce; tú decides.',
   },
 };
 
